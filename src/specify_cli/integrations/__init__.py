@@ -75,6 +75,7 @@ def _register_builtins() -> None:
     from .shai import ShaiIntegration
     from .tabnine import TabnineIntegration
     from .trae import TraeIntegration
+    from .universal_skills import UniversalSkillsIntegration
     from .vibe import VibeIntegration
     from .windsurf import WindsurfIntegration
 
@@ -107,6 +108,7 @@ def _register_builtins() -> None:
     _register(ShaiIntegration())
     _register(TabnineIntegration())
     _register(TraeIntegration())
+    _register(UniversalSkillsIntegration())
     _register(VibeIntegration())
     _register(WindsurfIntegration())
 

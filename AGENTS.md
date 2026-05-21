@@ -143,6 +143,36 @@ class CodexIntegration(SkillsIntegration):
         ]
 ```
 
+**Universal skills (agent-agnostic):**
+
+```python
+"""Universal skills integration — agent-agnostic skill install target."""
+
+from __future__ import annotations
+
+from ..base import SkillsIntegration
+
+
+class UniversalSkillsIntegration(SkillsIntegration):
+    key = "universal-skills"
+    config = {
+        "name": "Universal Skills",
+        "folder": ".agents/",
+        "commands_subdir": "skills",
+        "install_url": None,
+        "requires_cli": False,
+    }
+    registrar_config = {
+        "dir": ".agents/skills",
+        "format": "markdown",
+        "args": "$ARGUMENTS",
+        "extension": "/SKILL.md",
+    }
+    context_file = "AGENTS.md"
+```
+
+Use `universal-skills` when you want to install skills to `.agents/skills/` without requiring any specific CLI tool. This is the standard path recognized by Codex CLI, Gemini CLI, Cursor, Rovo Dev, and other agents that follow the agentskills.io spec.
+
 #### Required fields
 
 | Field | Location | Purpose |
